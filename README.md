@@ -1,9 +1,30 @@
-🔐 App Name
-ClearHire
+# ClearHire
 
-(Short, neutral, and says exactly what it does. No drama.)
+ClearHire is a lightweight criminal record validation platform built to help validate Torre users’ eligibility for hiring by cross-checking public criminal records.
 
-🧱 Suggested Simple Stack
+This document is the **single source of truth** for architecture, structure, and system flow.
+
+---
+
+## 🎯 Goal
+
+- Verify whether a provided name belongs to a Torre user
+- Cross-check the user against public criminal record data
+- Return a clear eligibility signal
+- Allow reporting flagged profiles to Torre via email
+
+---
+
+## 🧠 High-Level Architecture
+
+Frontend (React)
+→ Backend API (Node + Express)
+→ Torre API (User verification)
+→ Criminal Records API (Background check)
+→ Email Service (Reporting)
+
+---
+
 ## Frontend
 
 React
@@ -36,33 +57,6 @@ dotenv (secrets)
 
 Basic rate limiting (express-rate-limit)
 
-
-# ClearHire
-
-ClearHire is a lightweight criminal record validation platform built to help validate Torre users’ eligibility for hiring by cross-checking public criminal records.
-
-This document is the **single source of truth** for architecture, structure, and system flow.
-
----
-
-## 🎯 Goal
-
-- Verify whether a provided name belongs to a Torre user
-- Cross-check the user against public criminal record data
-- Return a clear eligibility signal
-- Allow reporting flagged profiles to Torre via email
-
----
-
-## 🧠 High-Level Architecture
-
-Frontend (React)
-→ Backend API (Node + Express)
-→ Torre API (User verification)
-→ Criminal Records API (Background check)
-→ Email Service (Reporting)
-
----
 
 ## 🧩 System Flow
 
@@ -185,3 +179,72 @@ https://completecriminalchecks.com/api/search.php
 - Scan history (hashed names)
 - Confidence scoring model
 - Torre webhook integration (if available)
+
+## 🚀 How to Run the Project
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v18 or newer recommended)
+- [npm](https://www.npmjs.com/) (comes with Node.js)
+
+### 1. Clone the Repository
+
+```sh
+git clone https://github.com/KCMicheal/clearhire.git
+cd clearhire
+```
+
+### 2. Install Dependencies
+
+#### Frontend
+
+```sh
+cd frontend
+npm install
+```
+
+#### Backend
+
+```sh
+cd ../backend
+npm install
+```
+
+### 3. Configure Environment Variables
+
+- Copy `.env.example` to `.env` in both `frontend` and `backend` folders and fill in the required values.
+
+### 4. Run the Applications
+
+#### Start the Backend
+
+```sh
+cd backend
+npm run dev
+```
+
+#### Start the Frontend
+
+Open a new terminal window/tab, then:
+
+```sh
+cd frontend
+npm run dev
+```
+
+- The frontend will typically be available at [http://localhost:5173](http://localhost:5173)
+- The backend will typically be available at [http://localhost:3000](http://localhost:3000)
+
+---
+
+## 🛠️ Troubleshooting Tailwind & PostCSS
+
+- Make sure `tailwindcss` and `postcss` are installed in the `frontend` directory.
+- If you encounter PostCSS or Tailwind errors, try deleting `node_modules` and `package-lock.json`, then reinstall dependencies:
+
+```sh
+rm -rf node_modules package-lock.json
+npm install
+```
+
+---

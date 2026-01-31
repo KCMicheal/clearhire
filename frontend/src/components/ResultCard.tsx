@@ -1,0 +1,1 @@
+// frontend/src/components/ResultCard.tsx

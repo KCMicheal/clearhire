@@ -1,0 +1,1 @@
+// src/utils/scoreNormalizer.ts
